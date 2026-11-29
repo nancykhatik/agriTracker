@@ -1,7 +1,7 @@
-apiVersion : apps/v1
+apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: jatavkapilagritracker 
+  name: jatavkapilagritracker
 spec:
   replicas: 1
   selector:
@@ -10,10 +10,11 @@ spec:
   template:
     metadata:
       labels:
-        app: jatavkapilagritracker 
+        app: jatavkapilagritracker
     spec:
       containers:
-        - name: jatavkapilagritracker 
-          image: agriacker.azurecr.io/jatavkapilagritracker
+        - name: jatavkapilagritracker
+          image: costapp.azurecr.io/agritracker:v1
           ports:
-          - containerPort: 80
+            - containerPort: 8000
+          imagePullPolicy: Always
